@@ -14,7 +14,7 @@ Run it after any build_*_page.py so counts stay current. The generated pages cop
 import datetime, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from airport_page import AIRPORTS, ROOT, SITE, og_tags, other_guides_html, replace_chrome  # noqa: E402
+from airport_page import AIRPORTS, ROOT, SITE, add_icons, og_tags, other_guides_html, page_url, replace_chrome  # noqa: E402
 
 TODAY = datetime.date.today().isoformat()
 
@@ -38,6 +38,18 @@ NAV_FIT = ('<style id="nav-fit">@media (max-width: 1000px) { .header-nav .nav-bt
 def add_nav_fit(s):
     """Eight airport links plus Shop must fit the header down to the 768px mobile breakpoint."""
     return s if 'id="nav-fit"' in s else s.replace("</head>", NAV_FIT + "\n</head>", 1)
+
+
+OLD_URL = re.compile(r"https://(?:www\.)?airportfoodguide\.com/([\w-]*?)(?:\.html)?(?=[\"<])")
+
+
+def fix_urls(s):
+    """Canonical, og:url, JSON-LD and sitemap URLs use the final served form (www, no .html)."""
+    return OLD_URL.sub(lambda m: page_url(m.group(1) + ".html") if m.group(1) else f"{SITE}/", s)
+
+
+def finish(s):
+    return add_icons(add_nav_fit(add_og(fix_urls(replace_chrome(s)))))
 
 
 def add_og(s):
@@ -71,7 +83,7 @@ def fix_atlanta():
     else:
         s = re.sub(r'\n  <div class="seo-section"[^>]*>\n    <h2 class="seo-section-title">More Airport Restaurant Guides</h2>.*?</div>\n',
                    lambda m: other_guides_html("ATL"), s, count=1, flags=re.S)
-    write(name, add_nav_fit(add_og(replace_chrome(s))))
+    write(name, finish(s))
 
 
 def update_index(counts):
@@ -109,22 +121,22 @@ def update_index(counts):
                            "concourse, cuisine type, and hours."}
     guides = {"@context": "https://schema.org", "@type": "ItemList", "name": "Airport restaurant guides",
               "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": f"{a['city']} Airport Restaurants ({a['code']})",
-                                   "url": f"{SITE}/{a['page']}"} for i, a in enumerate(x for x in AIRPORTS if x["live"])]}
+                                   "url": page_url(a["page"])} for i, a in enumerate(x for x in AIRPORTS if x["live"])]}
     ld = ('<script type="application/ld+json">' + json.dumps(site, indent=2, ensure_ascii=False) + "</script>\n"
           '<script type="application/ld+json">' + json.dumps(guides, indent=2) + "</script>")
     i = s.index('<script type="application/ld+json">')
     j = s.index("<section", i)
     s = s[:i] + ld + "\n" + s[j:]
-    write("index.html", add_nav_fit(add_og(replace_chrome(s))))
+    write("index.html", finish(s))
     return grand, len(cuisines)
 
 
 def update_sitemap():
-    s = read("sitemap.xml")
+    s = fix_urls(read("sitemap.xml"))
     for a in AIRPORTS:
         if not a["live"]:
             continue
-        loc = f"{SITE}/{a['page']}"
+        loc = page_url(a["page"])
         entry = (f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>weekly</changefreq>\n"
                  f"    <priority>0.9</priority>\n  </url>\n")
         m = re.search(r"  <url>\n    <loc>" + re.escape(loc) + r"</loc>.*?</url>\n", s, re.S)
@@ -132,15 +144,70 @@ def update_sitemap():
             s = s.replace(m.group(0), entry)
         else:
             s = s.replace("  <!-- Supporting Pages -->", entry + "\n  <!-- Supporting Pages -->")
-    s = re.sub(r"(<loc>https://airportfoodguide.com/</loc>\n    <lastmod>)[^<]*", rf"\g<1>{TODAY}", s)
+    s = re.sub(r"(<loc>" + re.escape(SITE) + r"/</loc>\n    <lastmod>)[^<]*", rf"\g<1>{TODAY}", s)
     write("sitemap.xml", s)
+
+
+NOT_FOUND = """<main>
+  <div style="max-width:720px;margin:48px auto;padding:0 24px;font-size:16px;line-height:1.8;color:var(--text-soft);">
+    <p>The page you were looking for doesn&rsquo;t exist or has moved. Pick an airport to see every restaurant by terminal,
+    with hours and gate locations:</p>
+    <ul style="margin:20px 0 0 20px;">
+{links}
+    </ul>
+    <p style="margin-top:24px;"><a href="/" style="color:var(--accent)">Back to the Airport Food Guide homepage</a></p>
+  </div>
+</main>"""
+
+
+def write_404():
+    """Cloudflare Pages serves 404.html with status 404; without it every unknown URL returns the homepage (200)."""
+    s = read("about.html")
+    s = re.sub(r"<title>.*?</title>", "<title>Page Not Found | Airport Food Guide</title>", s, count=1, flags=re.S)
+    s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="robots" content="noindex">', s, count=1)
+    s = re.sub(r'<link rel="canonical"[^>]*>\n|<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n', "", s)
+    # unknown URLs can be nested (/a/b), so every relative link and asset must be root-relative
+    s = re.sub(r'(href|src)="(?!https?:|/|#|data:)([^"]*)"', r'\1="/\2"', s)
+    s = s.replace("window.location='", "window.location='/")
+    s = re.sub(r'<span>About Us</span>', "<span>Page Not Found</span>", s, count=1)
+    s = re.sub(r'<h1 class="detail-name">.*?</h1>', '<h1 class="detail-name">Page Not Found</h1>', s, count=1, flags=re.S)
+    s = re.sub(r'<p class="detail-desc">.*?</p>', '<p class="detail-desc">Sorry, we couldn&rsquo;t find that page.</p>', s, count=1, flags=re.S)
+    links = "\n".join(f'      <li><a href="/{a["page"][:-5]}" style="color:var(--accent)">{a["city"]} Airport Restaurants ({a["code"]})</a></li>'
+                      for a in AIRPORTS if a["live"])
+    i, j = s.index("<main>"), s.index("</main>") + len("</main>")
+    write("404.html", s[:i] + NOT_FOUND.format(links=links) + s[j:])
+
+
+def make_icons():
+    """favicon.ico + apple-touch-icon.png: the site's white plane on the accent orange. Made once."""
+    if os.path.exists(path("favicon.ico")) and os.path.exists(path("apple-touch-icon.png")):
+        return
+    from PIL import Image, ImageDraw, ImageFont
+    size = 512
+    img = Image.new("RGB", (size, size), (0xE0, 0x5A, 0x2B))
+    d = ImageDraw.Draw(img)
+    for font in ("seguisym.ttf", "DejaVuSans.ttf"):
+        try:
+            f = ImageFont.truetype(font, 340)
+            break
+        except OSError:
+            f = None
+    glyph = "\u2708" if f else "A"
+    f = f or ImageFont.load_default()
+    box = d.textbbox((0, 0), glyph, font=f)
+    d.text(((size - box[2] - box[0]) / 2, (size - box[3] - box[1]) / 2), glyph, font=f, fill="white")
+    img.resize((180, 180), Image.LANCZOS).save(path("apple-touch-icon.png"), optimize=True)
+    img.save(path("favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
 
 
 def main():
     counts = {a["page"]: restaurant_rows(a["page"]) for a in AIRPORTS if a["live"] and os.path.exists(path(a["page"]))}
     fix_atlanta()
     for name in ("about.html", "shop.html"):
-        write(name, add_nav_fit(add_og(replace_chrome(read(name)))))
+        write(name, finish(read(name)))
+    write_404()
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    make_icons()
     grand, n_cuisines = update_index(counts)
     update_sitemap()
     for page, (n, u, _) in counts.items():

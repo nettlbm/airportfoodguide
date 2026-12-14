@@ -29,6 +29,8 @@ the HTML files are the output and are committed as-is.
 ├── about.html                              # About Us page
 ├── shop.html                               # Shop — coming soon
 ├── sitemap.xml                             # XML sitemap for Google Search Console
+├── robots.txt, 404.html                    # written by update_site.py (404.html: real 404s on Cloudflare Pages)
+├── favicon.ico, apple-touch-icon.png       # site icons (made once by update_site.py; delete to regenerate)
 ├── CLAUDE.md                               # This file
 ├── requirements.txt                        # Python deps for scrapers + builders (site itself has none)
 │
@@ -79,7 +81,10 @@ shows that terminal's location(s); "Hours vary by location" when they differ.
 
 `update_site.py` must run after builds: it rewrites the homepage cards/hero stats from the pages' data, keeps
 `sitemap.xml` in sync with `AIRPORTS`, and applies the shared header/footer + OG tags to index/about/shop/Atlanta.
-It also fixed Atlanta's FAQ JSON (`\'` is invalid JSON) — keep FAQ text in JSON-LD free of backslash escapes.
+It also writes `404.html` and `robots.txt`, rewrites every canonical/og:url/JSON-LD/sitemap URL to the
+final served form (`page_url()`: `https://www.airportfoodguide.com/x`, no `.html`), and adds the icon links.
+Without `404.html`, Cloudflare Pages answers every unknown URL (favicon, `/wp-admin`, typos) with the homepage and
+status 200 (soft 404s). It also fixed Atlanta's FAQ JSON (`\'` is invalid JSON) — keep FAQ text in JSON-LD free of backslash escapes.
 
 ---
 
@@ -347,14 +352,16 @@ excluded. Areas: Central Terminal, Concourses A–D, North/South Satellites, Tic
 
 - **Host:** Cloudflare Pages
 - **Deploy method:** Direct Upload (the Cloudflare Pages project is NOT connected to Git; pushing to
-  GitHub does not deploy). Upload the site files — every `*.html` in the repo root plus `sitemap.xml` —
+  GitHub does not deploy). Upload the site files — every `*.html` in the repo root (including `404.html`) plus `sitemap.xml`,
+  `robots.txt`, `favicon.ico` and `apple-touch-icon.png` —
   not the scraper or page-builder folders.
   To get auto-deploy on push, create a new Git-connected Pages project from
   `github.com/nettlbm/airportfoodguide` and move the custom domain to it (planned: first move the site
   files into `public/` and use that as the output directory).
 - **Domain:** airportfoodguide.com. Live behaviour (checked 2026-12-14): `https://airportfoodguide.com/x.html`
   → 301 → `https://www.airportfoodguide.com/x.html` → 308 (Cloudflare Pages) → `https://www.airportfoodguide.com/x`.
-  Canonical tags and the sitemap still use `https://airportfoodguide.com/x.html` (two redirects from the final URL).
-  Undecided whether to switch them to the final URL — the Atlanta page ranks well as-is.
+  Since 2026-12-14 canonical tags, og:url, JSON-LD and the sitemap use the final URL
+  (`https://www.airportfoodguide.com/x`); Search Console already treated it as canonical. Internal links stay
+  relative `x.html` so the local preview works (Pages 308-redirects them).
 - **Sitemap:** https://airportfoodguide.com/sitemap.xml (submitted to Google Search Console)
 - **No build step required** — upload files as-is

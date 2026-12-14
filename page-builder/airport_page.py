@@ -15,7 +15,18 @@ import requests
 from PIL import Image
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-SITE = "https://airportfoodguide.com"
+SITE = "https://www.airportfoodguide.com"   # the URL Cloudflare Pages finally serves (no redirects)
+ICON_LINKS = '<link rel="icon" href="favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">'
+
+
+def page_url(page):
+    """Canonical URL of a page: www host, no .html (Cloudflare Pages 308-redirects x.html to x)."""
+    return f"{SITE}/" + (page[:-5] if page.endswith(".html") else page)
+
+
+def add_icons(page_html):
+    return page_html if 'rel="apple-touch-icon"' in page_html else page_html.replace(
+        '<link rel="canonical"', ICON_LINKS + '\n<link rel="canonical"', 1)
 TEMPLATE = os.path.join(ROOT, "atlanta-airport-restaurants.html")
 
 # Every airport guide on the site, in nav order. live=False keeps a guide out of nav/footer links.
@@ -561,13 +572,13 @@ def build(cfg):
         assert r["cuisine"] in CUISINES, f"bad cuisine {r['cuisine']} for {r['name']}"
         assert r["concourse"] in short, f"unknown area {r['concourse']} for {r['name']}"
     logos = load_logos(rows, cfg["logo_cache"], cfg.get("logo_raw")) if cfg.get("logo_cache") else {}
-    url = f"{SITE}/{cfg['page']}"
+    url = page_url(cfg["page"])
     title = f"{city} Airport Restaurants – Complete Guide to Dining at {code} | Airport Food Guide"
     desc = cfg["meta_desc"]
     assert len(desc) <= 160, f"meta description is {len(desc)} chars"
 
     tpl = open(TEMPLATE, encoding="utf-8").read()
-    head = tpl[:tpl.index("</head>")]
+    head = add_icons(tpl[:tpl.index("</head>")])
     head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{e(title)}</title>", head)
     head = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{html.escape(desc, quote=True)}">', head)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: f'<link rel="canonical" href="{url}">', head)
