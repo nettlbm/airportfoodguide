@@ -364,9 +364,6 @@ def main():
         ('const CONCOURSE_ORDER = ["Atrium","T","A","B","C","D","E","F"];', 'const CONCOURSE_ORDER = ["A","B","C","D","E"];'),
         ('o.textContent="Concourse "+c;', 'o.textContent="Terminal "+c;'),
         ('alt="${r.name} at Atlanta Airport"', 'alt="${r.name} at Dallas Airport"'),
-        # cards are not links (no per-restaurant pages yet)
-        ('''<article class="restaurant-card" onclick="window.location='atlanta-restaurant-'+encodeURIComponent('${slugify(r.name)}').replace(/%/g,'')+ '.html'" role="button" tabindex="0"
-    onkeydown="if(event.key===\\'Enter\\')this.click()">''', '<article class="restaurant-card">'),
         # DFW publishes no hours: show nearest gate, or the number of locations
         ('<div class="restaurant-meta"><span class="restaurant-hours">&#x1F550; ${r.hours||(r.open+" &ndash; "+r.close)}</span></div>',
          '<div class="restaurant-meta"><span class="restaurant-hours">&#x1F4CD; ${locs.length>1?locs.length+" locations":r.gate}</span></div>'),
