@@ -8,36 +8,78 @@ There is no framework, no build step, no server, and no database.
 Every page is a self-contained `.html` file with embedded CSS, JavaScript, and base64-encoded images.
 Hosting: Cloudflare Pages (Direct Upload — see Deployment below).
 
+The airport pages are **generated** by Python scripts from scraped data (see "Page Builder" below);
+the HTML files are the output and are committed as-is.
+
 ---
 
 ## File Structure
 
 ```
 /
-├── index.html                          # Homepage — airport grid, hero section
-├── atlanta-airport-restaurants.html    # ATL — LIVE, 160 locations / 110 restaurants
-├── dallas-airport-restaurants.html     # DFW — LIVE, 124 locations / 81 restaurants (generated)
-├── about.html                          # About Us page
-├── shop.html                           # Shop — coming soon
-├── sitemap.xml                         # XML sitemap for Google Search Console
-├── CLAUDE.md                           # This file
-├── requirements.txt                    # Python deps for the scrapers (site itself has none)
+├── index.html                              # Homepage — airport grid, hero section
+├── atlanta-airport-restaurants.html        # ATL — 160 locations / 110 restaurants (hand-written prose, data via build_atl_page.py)
+├── dallas-airport-restaurants.html         # DFW — 124 / 81   (generated; DFW publishes no hours)
+├── los-angeles-airport-restaurants.html    # LAX — 84 / 75    (generated)
+├── denver-airport-restaurants.html         # DEN — 121 / 93   (generated; DEN publishes no logos)
+├── chicago-airport-restaurants.html        # ORD — 134 / 83   (generated)
+├── new-york-airport-restaurants.html       # JFK — 137 / 108  (generated; no logos in JFK's API)
+├── miami-airport-restaurants.html          # MIA — 86 / 56    (generated)
+├── seattle-airport-restaurants.html        # SEA — 61 / 55    (generated)
+├── about.html                              # About Us page
+├── shop.html                               # Shop — coming soon
+├── sitemap.xml                             # XML sitemap for Google Search Console
+├── CLAUDE.md                               # This file
+├── requirements.txt                        # Python deps for scrapers + builders (site itself has none)
 │
-├── atl-dining-scraper/                 # ATL — Wayfinder API scraper (source of the live ATL data)
-├── lax-dining-scraper/                 # LAX — data complete (crawl4ai)
-├── mia-dining-scraper/                 # MIA — data complete (27 restaurants, has hours; crawl4ai)
-├── den-dining-scraper/                 # DEN — scraped (113 restaurants, needs hours + page; crawl4ai)
-├── sea-dining-scraper/                 # SEA — data complete (62 restaurants, has hours)
-├── dfw-dining-scraper/                 # DFW — scraper + page builder (DFW publishes no hours)
-├── jfk-dining-scraper/                 # JFK — data complete (142 locations, has hours)
-└── ord-dining-scraper/                 # ORD — crawl4ai scripts, not yet run
+├── page-builder/
+│   ├── airport_page.py                     # shared page builder (layout, SEO, header/footer, card JS, helpers)
+│   └── update_site.py                      # applies shared header/footer/OG to hand-maintained pages, homepage counts, sitemap
+└── {code}-dining-scraper/                  # one per airport: {code}_scraper.py, {code}_restaurants.json/.csv,
+                                            # build_{code}_page.py (ATL: atl_scraper.py, atl_dine.json, build_atl_page.py)
 ```
 
-`*_raw.html` page dumps are git-ignored; regenerate them with the dump scripts.
+Old crawl4ai scrapers were moved out of the repo to `../airportfoodguide-archive/old-scrapers/` (also in git history).
 
-When new airports are added, follow the naming pattern:
-`{city}-airport-restaurants.html`
-Examples: `chicago-airport-restaurants.html`, `los-angeles-airport-restaurants.html`
+---
+
+## Refreshing the Site (all airports)
+
+```bash
+pip install -r requirements.txt && python -m playwright install chromium   # once
+python {code}-dining-scraper/{code}_scraper.py       # refresh an airport's data
+python {code}-dining-scraper/build_{code}_page.py    # regenerate its page (add --review to list cuisine guesses)
+python page-builder/update_site.py                   # homepage counts, sitemap, shared header/footer on other pages
+```
+
+Each build prints counts and any restaurant whose cuisine was **guessed** (not in its `CUISINE` map) —
+add those to the airport's `CUISINE` dict. Edit airport wording in its `build_{code}_page.py`, never in the HTML.
+ATL is different: `build_atl_page.py` updates only the data/counts inside the hand-written Atlanta page.
+
+---
+
+## Page Builder (`page-builder/airport_page.py`)
+
+Each `build_{code}_page.py` turns scraped JSON into rows, writes the airport-specific prose (intro, local
+restaurants, FAQ, map), and calls `build(cfg)`. The shared module provides:
+- `<head>` copied from the Atlanta page (CSS, fonts) with title / meta description / canonical / Open Graph replaced
+- shared header nav + footer listing every airport in `AIRPORTS` (set `live: False` to hide a guide)
+- JSON-LD BreadcrumbList + FAQPage (validated by `json.dumps`, so always valid JSON)
+- hero, area nav, SEO intro, "Where to Eat", custom sections, OpenStreetMap embed, filter bar
+- one section per terminal/concourse with **pre-rendered cards** (search engines see every restaurant without JS);
+  the card script then re-renders them with logos
+- "More Airport Restaurant Guides" internal links to every other guide
+- helpers: `norm_hours` (one hours style), `Stats` (counts, per-area lists, early/late/24h), `area_desc`,
+  `hours_paragraph`, `hours_faq`, `first_sentence`, `fallback_desc`, `guess_cuisine`, `features_from`, `load_logos`
+- logos: downloaded, composited on white, 80×80 PNG, cached in `{code}-dining-scraper/logos_cache.json` (git-ignored);
+  SVG logos are rasterized with Playwright; downloads are throttled and back off on HTTP 429
+
+Cards show the location (gate) and, when the airport publishes hours, the hours. In a terminal section a card
+shows that terminal's location(s); "Hours vary by location" when they differ.
+
+`update_site.py` must run after builds: it rewrites the homepage cards/hero stats from the pages' data, keeps
+`sitemap.xml` in sync with `AIRPORTS`, and applies the shared header/footer + OG tags to index/about/shop/Atlanta.
+It also fixed Atlanta's FAQ JSON (`\'` is invalid JSON) — keep FAQ text in JSON-LD free of backslash escapes.
 
 ---
 
@@ -48,7 +90,7 @@ Examples: `chicago-airport-restaurants.html`, `los-angeles-airport-restaurants.h
 - **JavaScript** — vanilla ES6, template literals, no libraries or bundler
 - **Fonts** — Google Fonts: Playfair Display, Inter, Space Grotesk
 - **Images** — base64-encoded PNGs/JPEGs embedded directly in HTML
-- **Schemas** — JSON-LD structured data (BreadcrumbList, FAQPage, FoodEstablishment)
+- **Schemas** — JSON-LD structured data (BreadcrumbList, FAQPage; homepage WebSite + ItemList)
 
 ---
 
@@ -78,49 +120,32 @@ Examples: `chicago-airport-restaurants.html`, `los-angeles-airport-restaurants.h
 
 ## Restaurant Data Format
 
-Each restaurant entry in the `RESTAURANTS` array follows this exact structure:
+Generated pages use:
 
 ```javascript
-{
-  name: "Restaurant Name",       // string — must be unique per location
-  concourse: "A",                // string — concourse letter or "Atrium"
-  gate: "Near Gate A10",         // string — descriptive gate location
-  open: "6:00 AM",               // string — opening time
-  close: "10:00 PM",             // string — closing time
-  cuisine: "American",           // string — must match a CUISINE_ICONS key (see below)
-  desc: "Short description.",    // string — 1-2 sentences, ~15-25 words
-  features: "WiFi, Full Bar"     // string — comma-separated feature tags
-}
+{name:"Restaurant Name", concourse:"B", gate:"Near Gate B12", hours:"Daily 5:00 AM – 9:00 PM",
+ cuisine:"Coffee & Bakery", desc:"One sentence from the airport's description.", features:"Grab & Go, Full Bar"}
 ```
+`concourse` is the area key from the builder's `AREAS` list (e.g. `"1"`, `"B"`, `"TWA"`, `"Central"`);
+`hours` is `""` when the airport doesn't publish it. The Atlanta page uses `open`/`close` plus an optional `hours`.
 
 **Valid cuisine values** (must match exactly to get the right emoji icon):
-`American`, `Fast Food`, `Coffee & Bakery`, `Bar & Grill`, `Asian`, `Mexican`,
-`Italian`, `Seafood`, `Healthy`, `Southern`, `BBQ`, `Bakery & Desserts`
+`American`, `Fast Food`, `Coffee & Bakery`, `Bar & Grill`, `Asian`, `Mexican`, `Italian`, `Seafood`,
+`Healthy`, `Southern`, `BBQ`, `Bakery & Desserts`, `Latin & Caribbean` (Cuban, Caribbean, empanadas; not on ATL)
 
-If a restaurant appears in multiple concourses, add a **separate entry per location**
-with the same `name` but different `concourse` and `gate` values.
+If a restaurant appears in multiple places, add a **separate entry per location** with the same `name`.
 The JS `getUnique()` function deduplicates by name for display cards automatically.
+Normalize name variants (e.g. "Starbucks Coffee" → "Starbucks", "Dunkin' Express" → "Dunkin'") with each
+builder's `NAME_FIXES` so one restaurant gets one card.
 
 ---
 
 ## Logo Format
 
-Restaurant logos are stored in a `LOGO_DATA` JavaScript object:
+Restaurant logos are stored in a `LOGO_DATA` JavaScript object (`{"Restaurant Name": "data:image/png;base64,..."}`),
+80×80, composited onto white (removes transparency / black backgrounds). The builders do this automatically
+(`airport_page.to_data_uri`); by hand:
 
-```javascript
-const LOGO_DATA = {
-  "Restaurant Name": "data:image/png;base64,iVBORw0KGgo...",
-  ...
-};
-```
-
-**Requirements before embedding:**
-- Resize/thumbnail to **80×80px** using Pillow (`img.thumbnail((80,80), Image.LANCZOS)`)
-- Convert to `RGBA`, composite onto a **white background**, then save as PNG
-- This avoids transparency issues and removes dark/black backgrounds from logos
-- Compress with `optimize=True`
-
-**Python snippet for processing a logo:**
 ```python
 from PIL import Image
 import base64, io
@@ -148,83 +173,48 @@ b64 = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
   or are unknown ("Hours not listed"); `renderCard()` shows `r.hours || open – close`
 
 **Refreshing ATL:** `python atl-dining-scraper/atl_scraper.py` then
-`python atl-dining-scraper/build_atl_page.py`. The build script keeps hand-written cuisine/desc/features
-for known restaurants, adds new ones (see `OVERRIDES` in the script) with logos, drops closed ones,
-and recomputes counts. It prints what changed — then review prose that names specific restaurants
-(SEO intro, "Local Atlanta Restaurants", FAQ JSON-LD, concourse descriptions) by hand.
+`python atl-dining-scraper/build_atl_page.py`, then `python page-builder/update_site.py`. The build script keeps
+hand-written cuisine/desc/features for known restaurants, adds new ones (see `OVERRIDES` in the script) with logos,
+drops closed ones, and recomputes counts. It prints what changed — then review prose that names specific
+restaurants (SEO intro, "Local Atlanta Restaurants", FAQ JSON-LD, concourse descriptions) by hand.
+The Atlanta page ranks well on Google: change its wording only deliberately.
 
 **Notable local ATL spots:** One Flew South (E), Paschal's (B), Chicken + Beer (D),
 Atlanta Stillhouse (T), Old Fourth Distillery (D, E), Terrapin Taphouse (D)
 
 ---
 
-## Adding a New Airport — Step-by-Step
+## Adding a New Airport
 
-### 1. Create the HTML page
-
-Preferred: write a `{code}-dining-scraper/build_{code}_page.py` modeled on
-`dfw-dining-scraper/build_dfw_page.py`. It takes the Atlanta page as the design/code template
-(CSS, header, footer, filter + card JS), injects the airport's RESTAURANTS / LOGO_DATA, and generates
-the SEO text from the data, so counts and names stay correct on every refresh.
-For a coming-soon page, copy an existing placeholder by hand.
-
-Rename to: `{city}-airport-restaurants.html`
-
-Update at minimum:
-- `<title>` tag
-- `<meta name="description">` 
-- `<link rel="canonical">`
-- `<h1>` in the detail-hero
-- Breadcrumb text
-- All JSON-LD schema blocks (BreadcrumbList, FAQPage)
-- The SEO intro paragraphs (300+ words, naturally using "{City} airport restaurants" keywords)
-- Per-concourse sections and restaurant data
-
-### 2. Update index.html
-
-Add the new airport to the `AIRPORTS` array and airport card grid.
-Set `live: true` once data is ready, `live: false` for coming-soon.
-
-### 3. Update all footer nav blocks
-
-Every page has a shared footer with the airports list. Add the new page link to
-the footer in **all existing HTML files**.
-
-### 4. Update the header nav
-
-The header `<nav>` shows key airport links. Add the new airport to the nav in all files.
-
-### 5. Update sitemap.xml
-
-Add a new `<url>` block:
-```xml
-<url>
-  <loc>https://airportfoodguide.com/{city}-airport-restaurants.html</loc>
-  <lastmod>YYYY-MM-DD</lastmod>
-  <changefreq>weekly</changefreq>
-  <priority>0.9</priority>
-</url>
-```
-
-### 6. Re-submit sitemap in Google Search Console
+1. Write `{code}-dining-scraper/{code}_scraper.py` (see "Scrapers" below) → `{code}_restaurants.json`.
+2. Copy the closest `build_{code}_page.py` (e.g. ORD for a terminal-based airport, DEN for concourses) and
+   adapt `AREAS`, `NAME_FIXES`/`EXCLUDE`, `CUISINE`, `LOCAL`, the prose, FAQ and map coordinates.
+   Only state facts you can verify (airport layout, local restaurants); text that names restaurants is
+   generated from the data so it stays correct on refresh.
+3. Add the airport to `AIRPORTS` in `page-builder/airport_page.py` (code, city, page `{city}-airport-restaurants.html`).
+4. Add its card to `index.html` (copy an existing `airport-card`, set the aria-label to "{City} Airport Restaurants").
+5. Run the build, then `python page-builder/update_site.py` (nav/footer on every page, homepage count, sitemap).
+6. Rebuild the other generated pages so their header/footer/"More guides" links include it.
+7. Re-submit the sitemap in Google Search Console.
 
 ---
 
 ## SEO Requirements for Every Airport Page
 
-Every live airport page must have:
+Every live airport page has (the builder enforces most of these):
 
 - [ ] Unique `<title>`: `{City} Airport Restaurants – Complete Guide to Dining at {CODE} | Airport Food Guide`
-- [ ] Unique `<meta name="description">` under 160 characters
-- [ ] `<link rel="canonical">` pointing to the page's full URL
+- [ ] Unique `<meta name="description">` under 160 characters (asserted by the builder)
+- [ ] `<link rel="canonical">` pointing to the page's full URL, plus Open Graph / Twitter tags
 - [ ] `<h1>` containing "{City} Airport Restaurants"
 - [ ] Breadcrumb nav: Home → {City} Airport Restaurants
-- [ ] 300+ words of descriptive body content naturally using target keywords
-- [ ] H2 sections: "Where to Eat in {City} Airport", local restaurant callouts, concourse overview
-- [ ] JSON-LD BreadcrumbList schema
-- [ ] JSON-LD FAQPage schema (minimum 4 questions about the airport's dining)
-- [ ] Internal links to at least one other airport page
+- [ ] 300+ words of descriptive body content naturally using target keywords ("{City} airport restaurants",
+      "food in {City} Airport", "{CODE} restaurant hours")
+- [ ] H2 sections: "Where to Eat in {City} Airport", local restaurant callouts, hours, map, one per terminal
+- [ ] JSON-LD BreadcrumbList + FAQPage (minimum 4 questions; builders add early/late hours questions)
+- [ ] Internal links to every other airport page ("More Airport Restaurant Guides", header, footer)
 - [ ] Alt text on all images: "{Restaurant Name} at {City} Airport"
+- [ ] Restaurant cards present in the HTML (pre-rendered), not only via JavaScript
 
 ---
 
@@ -233,19 +223,20 @@ Every live airport page must have:
 These are the values used in `CUISINE_ICONS` — use HTML entities to avoid encoding issues:
 
 ```javascript
-"American":         "&#x1F354;"   // 🍔
-"Fast Food":        "&#x1F35F;"   // 🍟
-"Coffee & Bakery":  "☕"
-"Bar & Grill":      "&#x1F37A;"   // 🍺
-"Asian":            "&#x1F35C;"   // 🍜
-"Mexican":          "&#x1F32E;"   // 🌮
-"Italian":          "&#x1F355;"   // 🍕
-"Seafood":          "&#x1F99E;"   // 🦞
-"Healthy":          "&#x1F957;"   // 🥗
-"Southern":         "&#x1F357;"   // 🍗
-"BBQ":              "&#x1F969;"   // 🥩
-"Bakery & Desserts":"&#x1F9C1;"   // 🧁
-"default":          "&#x1F37D;"   // 🍽️
+"American":          "&#x1F354;"   // 🍔
+"Fast Food":         "&#x1F35F;"   // 🍟
+"Coffee & Bakery":   "&#x2615;"    // ☕
+"Bar & Grill":       "&#x1F37A;"   // 🍺
+"Asian":             "&#x1F35C;"   // 🍜
+"Mexican":           "&#x1F32E;"   // 🌮
+"Italian":           "&#x1F355;"   // 🍕
+"Seafood":           "&#x1F99E;"   // 🦞
+"Healthy":           "&#x1F957;"   // 🥗
+"Southern":          "&#x1F357;"   // 🍗
+"BBQ":               "&#x1F969;"   // 🥩
+"Bakery & Desserts": "&#x1F9C1;"   // 🧁
+"Latin & Caribbean": "&#x1F334;"   // 🌴
+"default":           "&#x1F37D;"   // 🍽️
 ```
 
 **Important:** Always use HTML entities for emoji in JavaScript strings.
@@ -256,146 +247,99 @@ when writing UTF-8 files from Python.
 
 ## Known Gotchas
 
-1. **Surrogate pair encoding** — emoji written as `\ud83c\udf54` in Python strings
+1. **Surrogate pair encoding** — emoji written as `🍔` in Python strings
    will cause `UnicodeEncodeError` when writing files. Always use `&#xXXXX;` HTML entities.
-
-2. **Trailing commas in RESTAURANTS array** — every entry needs a trailing comma
-   except the very last one. Missing commas cause `SyntaxError: Unexpected token '{'`.
-   After sorting or inserting entries, verify the last entry has no trailing comma.
-
-3. **Logo black backgrounds** — some vendor logos have black backgrounds baked into
-   the PNG. Always composite onto white before embedding (see Logo Format above).
-
-4. **Google Maps embeds are blocked** in local/standalone HTML files. Use OpenStreetMap
-   embeds instead (`openstreetmap.org/export/embed.html`). Google Maps iframes work
-   fine once the site is live on a real domain.
-
-5. **File size** — the ATL page is ~1.2 MB due to embedded logos. This is acceptable
-   for a static site on a CDN. Future airports without logos will be ~200-400 KB.
+2. **Trailing commas in RESTAURANTS array** (hand edits on the Atlanta page) — every entry needs a trailing
+   comma except the very last one.
+3. **Logo black backgrounds** — always composite onto white before embedding (builders do this).
+4. **Google Maps embeds are blocked** in local/standalone HTML files. Use OpenStreetMap embeds.
+5. **File size** — pages with logos are ~0.6–1.3 MB; without logos ~0.4 MB. Acceptable on a CDN.
+6. **Windows console** — scripts call `sys.stdout.reconfigure(encoding="utf-8")`; run Python with `-I`.
+7. **Header width** — 8 airport links + Shop fit down to the 768px mobile breakpoint thanks to the
+   `nav-fit` style that `update_site.py` adds. Adding more airports may need a dropdown.
 
 ---
 
-## Airport Scrapers — Data Collection Pipeline
+## Scrapers — Data Collection Pipeline
 
-Each airport has a dedicated scraper folder: `{code}-dining-scraper/`, writing
-`{code}_restaurants.json` + `.csv` next to the script. Install deps with `pip install -r requirements.txt`.
+**Approach (decided Dec 2026): find the data feed the airport's own site uses and query it directly.**
+Open the dining page in a browser (or Playwright) and watch the network tab for JSON responses. Most airport sites
+load listings from an API or a map vendor feed (LocusLabs, Wayfinder, GraphQL, Servy, WordPress). Where the site
+blocks plain HTTP clients (DEN, LAX), load it in headless Playwright and read the same data from the page.
 
-**Preferred approach (decided Dec 2026): find the data feed the airport's own site uses, and query it
-directly with `requests`.** Open the dining page in a browser (or Playwright) and watch the network tab
-for JSON responses. Most airport sites load listings from an API or a map vendor feed (LocusLabs,
-Wayfinder, GraphQL, WordPress). This is faster and more complete than parsing rendered HTML, and needs
-no headless browser at run time. Used by ATL, SEA, DFW, JFK — each is one script:
+Rules for scraped data: only use what the airport's official site shows; leave a field blank if it isn't
+published (never fill hours from third-party sites). One row per physical location. Exclude shops, vending
+machines, lounges (inside airline clubs, gaming lounges, pools) and services. Don't work around bot protection
+beyond loading the page normally; don't save personal contact data.
 
-```bash
-python {code}-dining-scraper/{code}_scraper.py   # -> {code}_restaurants.json + .csv in that folder
-```
+| Code | Source | Method | Data |
+|------|--------|--------|------|
+| ATL | Wayfinder map API | requests | 163 rows, hours |
+| DFW | LocusLabs (`A1GKNNFXZEQW1J`) | requests | 125 rows, **no hours published** |
+| LAX | flylax.com `drupalSettings.tenants` | Playwright (403 to plain clients) | 84 rows, hours |
+| DEN | flydenver.com dine list + detail pages | Playwright (403 to plain clients) | 123 rows, hours, **no logos** |
+| ORD | LocusLabs (`A1UY6J33FTHAJ8`) | requests | 134 rows, hours |
+| JFK | jfkairport.com GraphQL (lz-string bodies) | requests | 142 rows, hours, **no logos** |
+| MIA | Servy API (shopmiamiairport.com) | requests | 96 rows, hours |
+| SEA | exploresea.org pages | requests | 62 rows, hours, SVG logos |
 
-Rules for scraped data: only use what the airport's official site shows; leave a field blank if it
-isn't published (never fill hours from third-party sites). One row per physical location. Exclude shops,
-vending machines, lounges (e.g. inside airline clubs) and services.
+### Per-Airport Notes
 
-### Legacy 3-Script Pattern (crawl4ai — LAX, MIA, DEN, ORD)
+#### ATL (`atl-dining-scraper/`)
+Wayfinder feed. Structured hours "00:00–00:00" with no text mean unknown, not 24 hours; the text hours win
+over the structured hours (which sometimes have typos).
 
-```bash
-python {code}_dump_html.py      # crawl4ai headless render → saves {code}_raw.html
-python {code}_dining_scraper.py # parse raw HTML → {code}_restaurants.json + .csv
-python {code}_fetch_hours.py    # fetch each detail page → adds "hours" field
-```
+#### DFW (`dfw-dining-scraper/`)
+LocusLabs: `dfw_scraper.py` reads the account index (`a.locuslabs.com/accounts/A1GKNNFXZEQW1J/v5.json`) to find
+the current `pois-3.0-dfw.json`, keeps `eat`, `eat.coffee`, `eat.bar` (skips `eat.vending` and anything inside
+the Admirals Club). Terminal from `floorId`; gate from `nearbyLandmark`. **DFW publishes no opening hours**, so
+cards show the gate. `build_dfw_page.py`: `NAME_FIXES` merges "Hickory" into "Hickory by Kent Rathbun"; `EXCLUDE`
+drops Ciao & Go (convenience store). Feed error: Maggiano's carries Chick-fil-A's keywords (overridden in `FEATURES`).
 
-**Dependencies:** `crawl4ai` (headless browser rendering), `beautifulsoup4` (parsing)
+#### LAX (`lax-dining-scraper/`)
+flylax.com is behind Cloudflare. The dining list page (loads fine in headless Chromium) embeds every tenant in
+`drupalSettings.tenants` (name, terminal, location, `Hours`, description, logo URL, categories). Dining category
+is `FOOD AND BEVERAGE FACILITIES`; 7-Eleven is excluded. Detail pages are *not* fetched (Cloudflare challenges
+them). Logos come from `media.flylax.com`, which rate-limits: the scraper captures them as the page loads them,
+saves `lax_logos_raw.json`, and skips ones it already has, so a second run fills any gaps.
+Terminal key `B` = Tom Bradley International (TBIT). LAX has no Terminal 5 restaurants listed.
 
----
+#### DEN (`den-dining-scraper/`)
+flydenver.com returns 403 to plain clients; Playwright loads `/dine-shop-relax/dine/`. Cards:
+`.post-card` with `h2` name, `.cardBasicCat` area ("A Gates"…), `.cardBasicInfo` hours + location. Descriptions
+from each detail page (`.concessionsHero .right p`). No logos published. Names carry location suffixes
+("Peet's Coffee – B Gates", "– REDUCED HOURS") which `build_den_page.py` strips; it drops the robotic vending
+kiosk and anything "Temporarily Closed". Areas: Concourses A/B/C (DEN signs them "A Gates"…), Jeppesen
+Terminal, Hotel & Transit Center, Cell Phone Lot.
 
-### Airport Scraper Status
+#### ORD (`ord-dining-scraper/`)
+LocusLabs account `A1UY6J33FTHAJ8`; keeps `eat`/`eat.coffee`/`eat.bar`; skips non-terminal floors (Hilton).
+`operationHours` are OSM-style ("Mo-Su 06:00-21:00"), converted by `hours_text()`. Data error: one Dunkin'
+listed "12:00 PM - 12:00 PM" — shown as not listed (`BAD_HOURS`).
 
-| Code | Airport | Source URL | Data Status | Folder |
-|------|---------|-----------|-------------|--------|
-| ATL | Hartsfield-Jackson Atlanta | Wayfinder map API (see `atl_scraper.py`) | ✅ Live on site | `atl-dining-scraper/` |
-| LAX | Los Angeles International | https://www.flylax.com/lax-dining-and-shopping | ✅ Complete (~85 restaurants, with hours) | `lax-dining-scraper/` |
-| MIA | Miami International | https://www.shopmiamiairport.com/retailer-category/dine/?terminal=all | ✅ Complete (27 restaurants, with hours) | `mia-dining-scraper/` |
-| DEN | Denver International | https://www.flydenver.com/dine-shop-relax/dine/ | 🔶 Scraped (113 restaurants, needs hours) | `den-dining-scraper/` |
-| SEA | Seattle-Tacoma | https://exploresea.org/dining/ | ✅ Complete (62 restaurants, 57 with hours) | `sea-dining-scraper/` |
-| DFW | Dallas/Fort Worth | https://www.dfwairport.com/shop-dine-services/ | ✅ Live on site (124 locations; no hours published) | `dfw-dining-scraper/` |
-| ORD | O'Hare International | https://www.flychicago.com/ohare/eatshopmore/eat/Pages/default.aspx | ⚠️ Not yet run (selectors TODO after dump) | `ord-dining-scraper/` |
-| JFK | John F. Kennedy | https://www.jfkairport.com/dine-shop-relax/food | ✅ Complete (142 locations, 127 with hours) | `jfk-dining-scraper/` |
+#### JFK (`jfk-dining-scraper/`)
+Next.js site backed by `https://www.jfkairport.com/api/graphql`. Request bodies are a JSON string of the
+lz-string-compressed (`compressToEncodedURIComponent`) GraphQL payload — `lzs.py` implements it. `GetDinePOIs`
+lists everything (pageSize max 500); `GetPOIDetails` per POI gives `formattedHours`, links, keywords. Keeps `eat`,
+`eat.bar`, `eat.coffee`. `terminal` can be `TWA Hotel` or `Jamaica Station (AirTrain)`. The builder excludes the
+generic "Food Hall" entries, the TWA pool bar and GameWay gaming lounges. Data quirk: one Dunkin' (T4) is listed
+as "Daily: 12:00 AM - 12:00 PM", probably meaning 24 hours (shown as published).
 
----
+#### MIA (`mia-dining-scraper/`)
+Servy API: `gw.poweredbyservy.com/pax2/v2/api/products/displayCollection?collectionId=akjdka434qd3ersMIAdirectory…`
+— needs `Origin`/`Referer` of shopmiamiairport.com or it returns nothing. **The API also returns staff contact
+details (names, emails, phones); the scraper never reads or saves them.** Location is terminal-level only
+(North = Concourse D, Central = E–G, South = H–J) plus pre/post security; a gate is added when the description
+names one. The directory lists some outlets twice (identical rows are dropped) and has name variants
+("FARM2AIR MARKET", "Sergio's GO", "Dunkin' (Open 24 Hours)") merged by `NAME_FIXES`. Carlo's Bake Shop vending
+machines and the TGI Friday's smoking patio are excluded.
 
-### Per-Airport Scraper Notes
-
-#### MIA — Miami International (`mia-dining-scraper/`)
-WordPress directory plugin. Card selector confirmed:
-```
-div.directory__item
-  img.directory__item__image     ← storefront photo
-  h3.directory__item__title > a  ← name + href to detail page
-  h4.directory__item__location   ← terminal/location
-  img.directory__item__logo      ← logo
-```
-Detail URL pattern: `https://www.shopmiamiairport.com/directory/[restaurant-slug]/`
-
-**Output data:** 27 restaurants in `mia_restaurants.json` / `.csv` (complete with hours).
-**Hours quirk:** The hours field includes a short description fragment before the time,
-e.g. `"order up. 10:00 am - 9:00 pm Phone 305-5"`. Strip everything before the time when
-importing to the site.
-**Location format:** Full terminal + concourse path, e.g. `"North Terminal, Concourse D - 2nd Level Departures by Gate D-17"` — needs parsing to extract concourse/gate for the RESTAURANTS array.
-
-#### SEA — Seattle-Tacoma (`sea-dining-scraper/`)
+#### SEA (`sea-dining-scraper/`)
 WordPress site; restaurants are not in its REST API, so `sea_scraper.py` parses the listing page
-(`div.single-tile[data-concept-name]`) then fetches each `/concept/[slug]/` page for hours
-(`table.hours-table`), full description and logo. Location like `"Near Gate N5"`; concourse letter
-comes from the tile's `gate-x` CSS class. Categories are CSS slugs (e.g. `quick-service`).
-
-#### DFW — Dallas/Fort Worth (`dfw-dining-scraper/`)
-The site's map is LocusLabs. `dfw_scraper.py` reads the account index
-(`a.locuslabs.com/accounts/A1GKNNFXZEQW1J/v5.json`) to find the current `pois-3.0-dfw.json`, and keeps
-categories `eat`, `eat.coffee`, `eat.bar` (skips `eat.vending` and anything inside the Admirals Club).
-Terminal comes from `floorId` (`dfw-terminald-departures` → D); gate from `nearbyLandmark`; `tags` are
-the displayed keywords; `logo` is a LocusLabs resize URL.
-**DFW publishes no opening hours anywhere** — only a live open/closed flag — so the page shows each
-restaurant's gate (or "N locations") instead of hours.
-
-**Page:** `python dfw-dining-scraper/build_dfw_page.py` regenerates the whole Dallas page — edit DFW
-wording in that script, not in the HTML. Cuisine is hand-assigned in its `CUISINE` dict (new restaurants
-get a keyword guess and are printed). `NAME_FIXES` merges "Hickory" into "Hickory by Kent Rathbun";
-`EXCLUDE` drops Ciao & Go (convenience store, not on DFW's dining list). Feed data error: Maggiano's
-carries Chick-fil-A's keywords (overridden in `FEATURES`). Logos cache in `logos_cache.json` (git-ignored).
-
-#### DEN — Denver International (`den-dining-scraper/`)
-Returns 403 on static fetch — requires crawl4ai. Scraper has been run successfully.
-
-**Output data:** 113 restaurants in `den_restaurants.json` / `.csv` (no hours yet — run `den_fetch_hours.py`).
-**Location format:** Concourse letter + "Gates", e.g. `"A Gates"`, `"B Gates"`, `"C Gates"` — map to concourse letters when building the HTML page.
-**Name format:** Multi-location restaurants are named with a suffix, e.g. `"Auntie Anne's Pretzels – C Gates"` — strip the suffix to get the display name, keep the location from the `location` field.
-
-#### ORD — O'Hare International (`ord-dining-scraper/`)
-SharePoint (.aspx) site, returns 403 on static fetch — requires crawl4ai.
-SharePoint-specific class prefixes to watch for: `ms-rtestate-`, `sp-`.
-After running dump, update `CARD_SELECTORS` in `ord_dining_scraper.py`.
-
-#### JFK — John F. Kennedy (`jfk-dining-scraper/`)
-Next.js site backed by `https://www.jfkairport.com/api/graphql`. Request bodies are a JSON string of
-the lz-string-compressed (`compressToEncodedURIComponent`) GraphQL payload — `lzs.py` implements it.
-`GetDinePOIs` lists everything (pageSize max 500); `GetPOIDetails` per POI gives `formattedHours`,
-links, keywords. Keeps categories `eat`, `eat.bar`, `eat.coffee` (drops `shop`, `eat.vending`).
-`terminal` can be `TWA Hotel` or `Jamaica Station (AirTrain)`. Data quirk: one Dunkin' (T4) is listed
-as "Daily: 12:00 AM - 12:00 PM", probably meaning 24 hours.
-
----
-
-### Airport HTML Pages — Build Status
-
-| Page | Data Ready | HTML Status |
-|------|-----------|-------------|
-| `los-angeles-airport-restaurants.html` | ✅ LAX data complete | Not yet built |
-| `miami-airport-restaurants.html` | ✅ MIA data complete | Not yet built |
-| `denver-airport-restaurants.html` | 🔶 113 restaurants, needs hours | Not yet built |
-| `dallas-airport-restaurants.html` | ✅ DFW data complete (no hours) | ✅ Built (generated by `build_dfw_page.py`) |
-| `seattle-airport-restaurants.html` | ✅ SEA data complete | Not yet built |
-| `chicago-airport-restaurants.html` | ⚠️ Scraper not yet run | Not yet built |
-| `new-york-airport-restaurants.html` | ✅ JFK data complete | Not yet built |
-
-Build order recommendation: LAX → MIA → DEN (after hours) → run remaining scrapers → build remaining pages.
+(`div.single-tile[data-concept-name]`) then each `/concept/[slug]/` page for hours (`table.hours-table`),
+description and logo. Concourse comes from the tile's `gate-x` CSS class. Logos are SVG (rasterized by the
+builder); the site rate-limits (HTTP 429), which the builder's fetch handles. Sky Gamerz (gaming lounge) is
+excluded. Areas: Central Terminal, Concourses A–D, North/South Satellites, Ticketing, Baggage Claim.
 
 ---
 
@@ -403,9 +347,14 @@ Build order recommendation: LAX → MIA → DEN (after hours) → run remaining 
 
 - **Host:** Cloudflare Pages
 - **Deploy method:** Direct Upload (the Cloudflare Pages project is NOT connected to Git; pushing to
-  GitHub does not deploy). Upload the site files (HTML + sitemap.xml) — not the scraper folders.
+  GitHub does not deploy). Upload the site files — every `*.html` in the repo root plus `sitemap.xml` —
+  not the scraper or page-builder folders.
   To get auto-deploy on push, create a new Git-connected Pages project from
-  `github.com/nettlbm/airportfoodguide` and move the custom domain to it.
-- **Domain:** airportfoodguide.com
+  `github.com/nettlbm/airportfoodguide` and move the custom domain to it (planned: first move the site
+  files into `public/` and use that as the output directory).
+- **Domain:** airportfoodguide.com. Live behaviour (checked 2026-12-14): `https://airportfoodguide.com/x.html`
+  → 301 → `https://www.airportfoodguide.com/x.html` → 308 (Cloudflare Pages) → `https://www.airportfoodguide.com/x`.
+  Canonical tags and the sitemap still use `https://airportfoodguide.com/x.html` (two redirects from the final URL).
+  Undecided whether to switch them to the final URL — the Atlanta page ranks well as-is.
 - **Sitemap:** https://airportfoodguide.com/sitemap.xml (submitted to Google Search Console)
 - **No build step required** — upload files as-is

@@ -1,7 +1,7 @@
 # Machine-specific Claude Code settings
 **/.claude/settings.local.json
 
-# Raw page dumps from crawl4ai scrapers (regenerate with {code}_dump_html.py)
+# Raw page dumps
 *_raw.html
 
 # Python
@@ -16,5 +16,6 @@ venv/
 Thumbs.db
 .DS_Store
 
-# Downloaded logo cache for build_dfw_page.py (regenerated automatically)
-dfw-dining-scraper/logos_cache.json
+# Processed-logo caches written by the page builders, and raw LAX logos saved by lax_scraper.py
+*/logos_cache.json
+lax-dining-scraper/lax_logos_raw.json

@@ -1,5 +1,6 @@
-# Scraper dependencies (the website itself has no build step or dependencies)
+# Scraper and page-builder dependencies (the website itself has no build step or dependencies)
 requests
 beautifulsoup4
 pandas            # atl-dining-scraper
-crawl4ai          # lax/mia/den/ord scrapers (headless rendering)
+Pillow            # logo processing in the page builders
+playwright        # den/lax scrapers (sites block plain HTTP) and SVG logos; then: python -m playwright install chromium
