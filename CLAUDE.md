@@ -16,7 +16,7 @@ Hosting: Cloudflare Pages (Direct Upload — see Deployment below).
 /
 ├── index.html                          # Homepage — airport grid, hero section
 ├── atlanta-airport-restaurants.html    # ATL — LIVE, 160 locations / 110 restaurants
-├── dallas-airport-restaurants.html     # DFW — coming soon, SEO placeholder
+├── dallas-airport-restaurants.html     # DFW — LIVE, 124 locations / 81 restaurants (generated)
 ├── about.html                          # About Us page
 ├── shop.html                           # Shop — coming soon
 ├── sitemap.xml                         # XML sitemap for Google Search Console
@@ -28,7 +28,7 @@ Hosting: Cloudflare Pages (Direct Upload — see Deployment below).
 ├── mia-dining-scraper/                 # MIA — data complete (27 restaurants, has hours; crawl4ai)
 ├── den-dining-scraper/                 # DEN — scraped (113 restaurants, needs hours + page; crawl4ai)
 ├── sea-dining-scraper/                 # SEA — data complete (62 restaurants, has hours)
-├── dfw-dining-scraper/                 # DFW — data complete (125 locations; DFW publishes no hours)
+├── dfw-dining-scraper/                 # DFW — scraper + page builder (DFW publishes no hours)
 ├── jfk-dining-scraper/                 # JFK — data complete (142 locations, has hours)
 └── ord-dining-scraper/                 # ORD — crawl4ai scripts, not yet run
 ```
@@ -162,8 +162,11 @@ Atlanta Stillhouse (T), Old Fourth Distillery (D, E), Terrapin Taphouse (D)
 
 ### 1. Create the HTML page
 
-Copy `dallas-airport-restaurants.html` as a starting template for a coming-soon page,
-or `atlanta-airport-restaurants.html` for a fully live page.
+Preferred: write a `{code}-dining-scraper/build_{code}_page.py` modeled on
+`dfw-dining-scraper/build_dfw_page.py`. It takes the Atlanta page as the design/code template
+(CSS, header, footer, filter + card JS), injects the airport's RESTAURANTS / LOGO_DATA, and generates
+the SEO text from the data, so counts and names stay correct on every refresh.
+For a coming-soon page, copy an existing placeholder by hand.
 
 Rename to: `{city}-airport-restaurants.html`
 
@@ -312,7 +315,7 @@ python {code}_fetch_hours.py    # fetch each detail page → adds "hours" field
 | MIA | Miami International | https://www.shopmiamiairport.com/retailer-category/dine/?terminal=all | ✅ Complete (27 restaurants, with hours) | `mia-dining-scraper/` |
 | DEN | Denver International | https://www.flydenver.com/dine-shop-relax/dine/ | 🔶 Scraped (113 restaurants, needs hours) | `den-dining-scraper/` |
 | SEA | Seattle-Tacoma | https://exploresea.org/dining/ | ✅ Complete (62 restaurants, 57 with hours) | `sea-dining-scraper/` |
-| DFW | Dallas/Fort Worth | https://www.dfwairport.com/shop-dine-services/ | ✅ Complete (125 locations; no hours published) | `dfw-dining-scraper/` |
+| DFW | Dallas/Fort Worth | https://www.dfwairport.com/shop-dine-services/ | ✅ Live on site (124 locations; no hours published) | `dfw-dining-scraper/` |
 | ORD | O'Hare International | https://www.flychicago.com/ohare/eatshopmore/eat/Pages/default.aspx | ⚠️ Not yet run (selectors TODO after dump) | `ord-dining-scraper/` |
 | JFK | John F. Kennedy | https://www.jfkairport.com/dine-shop-relax/food | ✅ Complete (142 locations, 127 with hours) | `jfk-dining-scraper/` |
 
@@ -347,10 +350,16 @@ comes from the tile's `gate-x` CSS class. Categories are CSS slugs (e.g. `quick-
 The site's map is LocusLabs. `dfw_scraper.py` reads the account index
 (`a.locuslabs.com/accounts/A1GKNNFXZEQW1J/v5.json`) to find the current `pois-3.0-dfw.json`, and keeps
 categories `eat`, `eat.coffee`, `eat.bar` (skips `eat.vending` and anything inside the Admirals Club).
-Terminal comes from `floorId` (`dfw-terminald-departures` → D); gate from `nearbyLandmark`.
-**DFW publishes no opening hours anywhere** — only a live open/closed flag — so `hours` is blank.
-Includes menu PDF links and order-ahead links. Note: a few POIs (e.g. Ciao & Go, A12) are in the map
-feed but not on the site's Dining list, possibly closed — verify before publishing.
+Terminal comes from `floorId` (`dfw-terminald-departures` → D); gate from `nearbyLandmark`; `tags` are
+the displayed keywords; `logo` is a LocusLabs resize URL.
+**DFW publishes no opening hours anywhere** — only a live open/closed flag — so the page shows each
+restaurant's gate (or "N locations") instead of hours.
+
+**Page:** `python dfw-dining-scraper/build_dfw_page.py` regenerates the whole Dallas page — edit DFW
+wording in that script, not in the HTML. Cuisine is hand-assigned in its `CUISINE` dict (new restaurants
+get a keyword guess and are printed). `NAME_FIXES` merges "Hickory" into "Hickory by Kent Rathbun";
+`EXCLUDE` drops Ciao & Go (convenience store, not on DFW's dining list). Feed data error: Maggiano's
+carries Chick-fil-A's keywords (overridden in `FEATURES`). Logos cache in `logos_cache.json` (git-ignored).
 
 #### DEN — Denver International (`den-dining-scraper/`)
 Returns 403 on static fetch — requires crawl4ai. Scraper has been run successfully.
@@ -381,7 +390,7 @@ as "Daily: 12:00 AM - 12:00 PM", probably meaning 24 hours.
 | `los-angeles-airport-restaurants.html` | ✅ LAX data complete | Not yet built |
 | `miami-airport-restaurants.html` | ✅ MIA data complete | Not yet built |
 | `denver-airport-restaurants.html` | 🔶 113 restaurants, needs hours | Not yet built |
-| `dallas-airport-restaurants.html` | ✅ DFW data complete (no hours) | Coming-soon placeholder exists |
+| `dallas-airport-restaurants.html` | ✅ DFW data complete (no hours) | ✅ Built (generated by `build_dfw_page.py`) |
 | `seattle-airport-restaurants.html` | ✅ SEA data complete | Not yet built |
 | `chicago-airport-restaurants.html` | ⚠️ Scraper not yet run | Not yet built |
 | `new-york-airport-restaurants.html` | ✅ JFK data complete | Not yet built |

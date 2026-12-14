@@ -15,3 +15,6 @@ venv/
 .vscode/
 Thumbs.db
 .DS_Store
+
+# Downloaded logo cache for build_dfw_page.py (regenerated automatically)
+dfw-dining-scraper/logos_cache.json

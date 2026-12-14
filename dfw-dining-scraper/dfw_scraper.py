@@ -7,6 +7,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__fi
 ACCOUNT = "https://a.locuslabs.com/accounts/A1GKNNFXZEQW1J/v5.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131"}
 CATS = {"eat": "Restaurant", "eat.coffee": "Coffee", "eat.bar": "Bar"}
+LOGO_BASE = "https://img.locuslabs.com/resize/A1GKNNFXZEQW1J/png/transparent/160x160contain/poi"
 
 
 def main():
@@ -23,6 +24,8 @@ def main():
         m = re.match(r"dfw-terminal([a-e])-(.*)", floor)
         menu = next((l["url"] for l in p.get("links", []) if l.get("type") == "menu"), "")
         web = next((l["url"] for l in p.get("links", []) if l.get("type") != "menu"), "")
+        logo_id = (p.get("additionalAttributes") or {}).get("logoUrl", "")
+        tags = [k["name"] for k in p.get("keywords", []) if k.get("isDisplayed")]
         rows.append({
             "name": p["name"].strip(),
             "terminal": m.group(1).upper() if m else "",
@@ -32,9 +35,11 @@ def main():
             "type": CATS[cat],
             "hours": "",
             "description": " ".join((p.get("description") or "").split()),
+            "tags": ", ".join(tags),
             "phone": p.get("phone", ""),
             "menu_url": menu,
             "website": web,
+            "logo": f"{LOGO_BASE}/{logo_id}" if logo_id else "",
             "poi_id": p["poiId"],
         })
     rows.sort(key=lambda r: (r["name"].lower(), r["terminal"], r["location"]))
