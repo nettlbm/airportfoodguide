@@ -1,0 +1,2 @@
+# Keep LF line endings on every machine so deployed files match the repo
+* text=auto eol=lf

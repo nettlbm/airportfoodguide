@@ -1,0 +1,567 @@
+[
+  {
+    "name": "Aletitude",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/03/07155422/Aletitude_pix_new-768x569.png"
+  },
+  {
+    "name": "Auntie Anne’s Pretzels – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083706/Auntie_Annes-768x512.jpg"
+  },
+  {
+    "name": "Auntie Anne’s Pretzels – Cell Phone Lot",
+    "location": "Cell Phone Lot",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084146/Auntie-Annes-Final-Approach-018-min-768x582.jpg"
+  },
+  {
+    "name": "Aviano Coffee – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/07/14083307/aviano_coffee_pix.png"
+  },
+  {
+    "name": "Aviano Coffee – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/09/14083207/aviano_coffee_pix_cgates.png"
+  },
+  {
+    "name": "Aviator’s Sports Bar & Bar-B-Que",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083705/Aviators_BBQ-B-Gates-Mezzanine-768x514.jpg"
+  },
+  {
+    "name": "Bar Dough",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/09/14083206/bar_dough_pix.png"
+  },
+  {
+    "name": "Barista Bot Robotic Vending",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/10/14083157/barista_bot_cgates-768x576.png"
+  },
+  {
+    "name": "Ben & Jerry’s Ice Cream",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083705/Ben_Jerrys-Ice-Cream-A-Gates-Center-Core-768x560.jpg"
+  },
+  {
+    "name": "Big Bowl",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083704/Big-Bowl-C-Gates-Expansion-768x497.jpg"
+  },
+  {
+    "name": "Blue Sky Bar",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083704/blue_sky_bar_A_34-768x512.jpg"
+  },
+  {
+    "name": "Breckenridge Brewery",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083703/Breckenridge_Brewery-768x512.jpg"
+  },
+  {
+    "name": "Brothers BBQ",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083703/Brothers_BBQ-768x512.jpg"
+  },
+  {
+    "name": "Cantina Grill",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083702/Cantina-Grill-B-Gates-Mezzanine-768x551.jpg"
+  },
+  {
+    "name": "Caribou Coffee – A Gates",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083701/caribou_coffee_a_center_core-768x512.jpg"
+  },
+  {
+    "name": "Caribou Coffee – Jeppesen Terminal",
+    "location": "Jeppesen Terminal",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083700/caribou_coffee_terminal-768x512.jpg"
+  },
+  {
+    "name": "Chick-fil-A – A Gates",
+    "location": "A Gates",
+    "logo_url": ""
+  },
+  {
+    "name": "Chick-fil-A – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083659/chick_fil_a_B_center_core-768x512.jpg"
+  },
+  {
+    "name": "Chick-fil-A – C Gates – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/11/25114309/Chick-fil-A-Concourse-C-Center-Core-004.jpg"
+  },
+  {
+    "name": "ChoLon Modern Asian",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/11/14083107/Cholon-001.jpg"
+  },
+  {
+    "name": "City Pho",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083735/CityPho-768x550.jpg"
+  },
+  {
+    "name": "City Wok",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083658/City-Wok-B-Gates-Mezzanine-768x512.jpg"
+  },
+  {
+    "name": "Colorado Collective Marketplace",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/10/14083909/colo_collective_marketplace_photo-768x609.png"
+  },
+  {
+    "name": "Coors Silver Bullet Bar",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084914/coorsPicture-768x513.jpg"
+  },
+  {
+    "name": "Crú Wine Bar",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/04/01113100/cru_food_wine_pix-768x442.jpg"
+  },
+  {
+    "name": "D Bar",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/04/24145405/bar_d_pix.jpg"
+  },
+  {
+    "name": "Dazbog Coffee – A Gates",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084954/dazbog_a_gates_pix.jpg"
+  },
+  {
+    "name": "Dazbog Coffee – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/07/14083304/dazbog_coffee_Bgates_pix.jpg"
+  },
+  {
+    "name": "Dazbog Coffee – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/10/14083153/dazbog_coffee_Cgates_centercore.jpg"
+  },
+  {
+    "name": "Denver Central Market",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083653/Dine_Denver_Central_Market-768x512.jpg"
+  },
+  {
+    "name": "Denver Street Eats",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/11/25114111/Denver-Street-Eats-Near-Gate-B22-003.jpg"
+  },
+  {
+    "name": "Dunkin’ Donuts – Cell Phone Lot",
+    "location": "Cell Phone Lot",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083652/Dunkin-Donuts-Final-Approach-768x513.jpg"
+  },
+  {
+    "name": "Einstein Bros Bagels – A Gates",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083651/einstein_bros_bagels_a_gates-768x512.jpg"
+  },
+  {
+    "name": "Einstein Bros. Bagels / Mile High Spirits",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/12/22085839/einstein-spirits_pix.png"
+  },
+  {
+    "name": "El Chingon",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/07/14083306/elchingo_pix.png"
+  },
+  {
+    "name": "Elway’s",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083649/elways_B_center_core-768x512.jpg"
+  },
+  {
+    "name": "Elway’s Taproom and Grill",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/04/14083438/Elways_Taproom_and_Grill_A20-768x512.jpg"
+  },
+  {
+    "name": "Etai’s",
+    "location": "B Gates",
+    "logo_url": ""
+  },
+  {
+    "name": "Fat Sully’s Pizza",
+    "location": "A Gates",
+    "logo_url": ""
+  },
+  {
+    "name": "Freshëns Fresh Food Studio",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083645/Freshens-768x512.jpg"
+  },
+  {
+    "name": "Garbanzo Fresh Mediterranean",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083644/Garbanzo-768x512.jpg"
+  },
+  {
+    "name": "Great Divide Brewing",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084829/greatDivide-768x512.jpg"
+  },
+  {
+    "name": "Grill & Vine",
+    "location": "Hotel & Transit Center",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083642/Westin_Grill_and_Vine-768x512.jpg"
+  },
+  {
+    "name": "Half Moon Empanadas",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083620/Half_Moon.jpg"
+  },
+  {
+    "name": "Heidi’s Brooklyn Deli",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083641/Heidis_Brooklyn_Deli-768x512.jpg"
+  },
+  {
+    "name": "Ingredients",
+    "location": "Hotel & Transit Center",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083640/westin_Ingredients-768x512.jpg"
+  },
+  {
+    "name": "Jamba Juice – B Gates",
+    "location": "B Gates",
+    "logo_url": ""
+  },
+  {
+    "name": "Jamba Juice – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/02/05132912/Jamba-C.jpg"
+  },
+  {
+    "name": "Kabod Coffee – Gate B24",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/12/14083619/kabod_coffee_B_24.jpg"
+  },
+  {
+    "name": "Kabod Coffee – Gate B89",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083619/kabod_coffee_B_80.jpg"
+  },
+  {
+    "name": "Kabod Coffee – Jeppesen Terminal",
+    "location": "Jeppesen Terminal",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083618/kabod_coffee_terminal.jpg"
+  },
+  {
+    "name": "KFC Express/Pizza Hut Express",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084816/KFCPizza_0-768x514.jpg"
+  },
+  {
+    "name": "La Casita",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083716/Tamales-_by_La_Casita_C_center_core-768x512.jpg"
+  },
+  {
+    "name": "Lavazza",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084912/Lavazza-768x569.jpg"
+  },
+  {
+    "name": "Little Man Ice Cream",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084923/little_man_pix.jpg"
+  },
+  {
+    "name": "Marczyk Fine Foods",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/11/14083108/Marczyk-002.jpg"
+  },
+  {
+    "name": "Maria Empanada",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/06/27084817/062425_Maria_Empanada-001.jpg"
+  },
+  {
+    "name": "McDonald’s – A Gates",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084834/McDonalds_2-768x477.jpg"
+  },
+  {
+    "name": "McDonald’s – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084832/McDonalds_3-768x516.jpg"
+  },
+  {
+    "name": "McDonald’s – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083717/McDonalds_C_center_core-768x512.jpg"
+  },
+  {
+    "name": "Mercantile Dining & Provision",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084940/mercantile_pix.jpg"
+  },
+  {
+    "name": "Mizu Sushi Izakaya",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/07/14083306/izakaga_sushi_pix.png"
+  },
+  {
+    "name": "Modern Market – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084859/ModernB-768x528.jpg"
+  },
+  {
+    "name": "Modern Market – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084905/ModernC-768x442.jpg"
+  },
+  {
+    "name": "Mr. Oso by Senor Bear",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/09/14083206/mr_oso_pix.png"
+  },
+  {
+    "name": "New Belgium Brewing",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084839/new_belgium_sports_b_gates2-768x512.jpg"
+  },
+  {
+    "name": "Novo Coffee – A Gates",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084942/novo_Coffee_a_con_pix-768x576.jpg"
+  },
+  {
+    "name": "Novo Coffee – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/05/14083411/novo_coffee_picture-768x498.jpg"
+  },
+  {
+    "name": "Olive & Finch “On the Fly” Grab & Go – A Gates",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/01/31140344/olive_finch_picture-768x652.png"
+  },
+  {
+    "name": "Olive & Finch Grab & Go – Jeppesen Terminal",
+    "location": "Jeppesen Terminal",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2026/01/07084107/olive_finch_pix_term.png"
+  },
+  {
+    "name": "Osteria Marco",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/08/19162015/osteria_marco_bmezz.jpg"
+  },
+  {
+    "name": "Panda Express",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084820/PandaExpress_1-768x512.jpg"
+  },
+  {
+    "name": "Peet’s Coffee",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/04/14083438/Peets_Coffee_A20-768x512.jpg"
+  },
+  {
+    "name": "Qdoba – A Gates",
+    "location": "A Gates",
+    "logo_url": ""
+  },
+  {
+    "name": "Qdoba Mexican Eats – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084922/qdoba_b_mezz.jpg"
+  },
+  {
+    "name": "Que Bueno! Mexican Grille",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084844/QueBueno_0-768x499.jpg"
+  },
+  {
+    "name": "Quiznos",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084815/Quiznos_0-768x610.jpg"
+  },
+  {
+    "name": "Rocky Mountain Chocolate Factory – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084849/RMChocolatejpg_0-768x529.jpg"
+  },
+  {
+    "name": "Root Down",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084850/RootDown-768x551.jpg"
+  },
+  {
+    "name": "Salt & Grinder",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/02/14083616/salt_grinder_photo.jpg"
+  },
+  {
+    "name": "Santo",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/08/19162800/santo_cgates-768x916.jpg"
+  },
+  {
+    "name": "Schlotzsky’s – REDUCED HOURS",
+    "location": "Cell Phone Lot",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084136/Schlotzskys-Final-Approach-012-min-768x512.jpg"
+  },
+  {
+    "name": "Shake Shack – A Gates",
+    "location": "A Gates",
+    "logo_url": ""
+  },
+  {
+    "name": "Shake Shack – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084931/shakeshack_pix-768x481.jpg"
+  },
+  {
+    "name": "Sky Lounge",
+    "location": "Hotel & Transit Center",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083927/100623_concessions_Westin_Sky_Lounge_and_Transit-008-min-768x512.jpg"
+  },
+  {
+    "name": "SMASHBURGER & Bar – B Gates",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084921/smashburger_B.jpg"
+  },
+  {
+    "name": "SMASHBURGER & Bar – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084830/smashBurgerPix.jpg"
+  },
+  {
+    "name": "Snarf’s Sandwiches",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084918/snarfs.jpg"
+  },
+  {
+    "name": "Snooze An A.M. Eatery",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083733/Snooze-1-768x589.jpg"
+  },
+  {
+    "name": "Starbucks Coffee – C Gates",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/13135453/Starbucks_C_center_core_pix.jpg"
+  },
+  {
+    "name": "Starbucks Coffee – Gate B32",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083808/starbucks_b31-768x576.jpg"
+  },
+  {
+    "name": "Starbucks Coffee – Gate B63",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/10/14083152/Starbucks_B63_pix.jpg"
+  },
+  {
+    "name": "Starbucks Coffee – Gate B80",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084822/StarbucksB83_0-768x574.jpg"
+  },
+  {
+    "name": "Steve’s Snappin’ Dogs",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084847/Steves_0-768x555.jpg"
+  },
+  {
+    "name": "Sunset Loop Bar & Grill",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/10/14083153/sunsetloop_bgates_pix.jpg"
+  },
+  {
+    "name": "Sunset Loop Market",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084951/sunset_loop_pix.jpg"
+  },
+  {
+    "name": "Superfruit Republic",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084946/superfruit-republic-1-768x535.jpg"
+  },
+  {
+    "name": "Tacos Tequila Whiskey",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/04/14083439/Tacos_Tequila_Whiskey_A20-768x512.jpg"
+  },
+  {
+    "name": "Tapas Sky Bar",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084903/tapas.jpg"
+  },
+  {
+    "name": "Teatulia Tea & Coffee Bar",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2024/11/14083108/Teatulia-001.jpg"
+  },
+  {
+    "name": "The Bagel Deli",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/04/24144943/bagel_deli_pix.jpg"
+  },
+  {
+    "name": "The Bindery",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/06/27084707/062425_The_Bindery-003.jpg"
+  },
+  {
+    "name": "The Coffee Bean & Tea Leaf",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084906/TheCoffeeBeanTeaLeaf-768x500.jpg"
+  },
+  {
+    "name": "The Magic Pan",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084908/TheMagicPan-768x513.jpg"
+  },
+  {
+    "name": "Tia’s Authentic New Mexican Eats – REDUCED HOURS",
+    "location": "Cell Phone Lot",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084859/Tias-768x513.jpg"
+  },
+  {
+    "name": "Tivoli Tap House",
+    "location": "Hotel & Transit Center",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084919/tivoli_photo.jpg"
+  },
+  {
+    "name": "Tocabe",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/04/24144337/tocabe_pix.jpg"
+  },
+  {
+    "name": "Uncle",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/06/27084610/062425_Uncle-003.jpg"
+  },
+  {
+    "name": "Villa Pizza",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084826/VillaPizza_0-768x519.jpg"
+  },
+  {
+    "name": "Voodoo Doughnut",
+    "location": "B Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14083736/Voodoo-768x506.jpg"
+  },
+  {
+    "name": "Wendy’s – Reduced Hours",
+    "location": "Cell Phone Lot",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2023/09/14084126/Wendys-Final-Approach-002-min-768x512.jpg"
+  },
+  {
+    "name": "Williams & Graham",
+    "location": "A Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/04/24143817/williams_graham_pix.jpg"
+  },
+  {
+    "name": "Woody Creek Bakery & Café",
+    "location": "C Gates",
+    "logo_url": "https://cdn.flydenver.com/app/uploads/2025/06/11131707/woody_creek_cgates_pix.jpg"
+  }
+]

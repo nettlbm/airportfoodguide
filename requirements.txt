@@ -1,0 +1,5 @@
+# Scraper dependencies (the website itself has no build step or dependencies)
+requests
+beautifulsoup4
+pandas            # atl-dining-scraper
+crawl4ai          # lax/mia/den/ord scrapers (headless rendering)

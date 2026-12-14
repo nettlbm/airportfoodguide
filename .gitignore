@@ -1,0 +1,17 @@
+# Machine-specific Claude Code settings
+**/.claude/settings.local.json
+
+# Raw page dumps from crawl4ai scrapers (regenerate with {code}_dump_html.py)
+*_raw.html
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Editors / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store

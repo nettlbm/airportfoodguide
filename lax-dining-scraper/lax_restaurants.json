@@ -1,0 +1,512 @@
+[
+  {
+    "name": "7- Eleven",
+    "location": "Before TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2085_1519.png",
+    "hours": "12:00am-12:00am"
+  },
+  {
+    "name": "800 Degrees Pizza",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1682_1118.png",
+    "hours": "8:00am-11:00pm"
+  },
+  {
+    "name": "Ace Tacos",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2000_1434.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "Alfred",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2016_1450.png",
+    "hours": "4:00am-11:30pm"
+  },
+  {
+    "name": "Ashland Hill",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1945_1381.png",
+    "hours": "4:00am-10:00pm"
+  },
+  {
+    "name": "B Grill By BOA Steakhouse",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1634_1070.png",
+    "hours": "4:30am-11:30pm"
+  },
+  {
+    "name": "BLD",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1756_1192.png",
+    "hours": "5:00am-10:00pm"
+  },
+  {
+    "name": "BUILT (Custom Burgers)",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1818_1254.png",
+    "hours": "5:00am-10:30pm"
+  },
+  {
+    "name": "Barneys Beanery",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1861_1297.png",
+    "hours": "5:00am-11:30pm"
+  },
+  {
+    "name": "Beecher s Handmade Cheese",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2003_1437.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "Betcha Burger",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1985_1419.png",
+    "hours": "5:00am-10:00pm"
+  },
+  {
+    "name": "Border Grill",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1719_1155.png",
+    "hours": "6:00am-12:00am"
+  },
+  {
+    "name": "Burger King",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2015_1449.png",
+    "hours": "4:00am-1:00am"
+  },
+  {
+    "name": "CAVA",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2053_1487.png",
+    "hours": "5:00am-11:00pm"
+  },
+  {
+    "name": "California Pizza Kitchen",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1893_1329.png",
+    "hours": "5:30am-11:30pm"
+  },
+  {
+    "name": "California Pizza Kitchen",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2010_1444.png",
+    "hours": "5:30am-11:30pm"
+  },
+  {
+    "name": "Carl's Jr",
+    "location": "After TSA @Terminal 8",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1635_1071.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Chaya Sushi",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1711_1147.png",
+    "hours": "9:00am-11:00pm"
+  },
+  {
+    "name": "Chick-Fil-A",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1955_1389.png",
+    "hours": "4:00am-11:00pm Closed Sundays"
+  },
+  {
+    "name": "Chicken + Beer",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2033_1467.png",
+    "hours": "5:00am-11:00pm"
+  },
+  {
+    "name": "Chicken Guy",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2022_1456.png",
+    "hours": "4:00am-1:00am"
+  },
+  {
+    "name": "Club 42 Tequila Bar & Bites",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2052_1486.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "Crowns LAX",
+    "location": "After TSA @Terminal 4",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2080_1514.png",
+    "hours": "4:30am-12:00am"
+  },
+  {
+    "name": "Dunkin' Donuts",
+    "location": "Before TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1943_1379.png",
+    "hours": "5:30am-8:00pm"
+  },
+  {
+    "name": "Earthbar",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1890_1326.png",
+    "hours": "4:30am-10:00pm"
+  },
+  {
+    "name": "Einstein Bros. Bagels",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1952_1386.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Engine Co. No. 28",
+    "location": "After TSA @Terminal 8",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1734_1170.png",
+    "hours": "5:00am-11:30pm"
+  },
+  {
+    "name": "Fat Sals",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2048_1482.png",
+    "hours": "4:30am-11:00pm"
+  },
+  {
+    "name": "Fresh Brothers Pizza & Sandwiches",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1823_1259.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Homeboy",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2007_1441.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Jamba",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2013_1447.png",
+    "hours": "5:00am-10:00pm"
+  },
+  {
+    "name": "Jersey Mike",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1961_1395.png",
+    "hours": "5:00am-11:00pm"
+  },
+  {
+    "name": "Kentucky Fried Chicken",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1900_1336.png",
+    "hours": "6:00am-12:00am"
+  },
+  {
+    "name": "Klatch Coffee",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1620_1057.png",
+    "hours": "5:00am-10:00pm"
+  },
+  {
+    "name": "LA Life Market",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1944_1380.png",
+    "hours": "4:00am-12:00am"
+  },
+  {
+    "name": "LAMILL Coffee",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1753_1189.png",
+    "hours": "6:00am-10:00pm"
+  },
+  {
+    "name": "Loteria!! Grill",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1757_1193.png",
+    "hours": "6:00am-10:30pm"
+  },
+  {
+    "name": "NATIVE",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2012_1446.png",
+    "hours": "4:30am-10:00pm"
+  },
+  {
+    "name": "Natural Break",
+    "location": "After TSA @Terminal 4",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1981_1415.png",
+    "hours": "6:00am-9:30pm"
+  },
+  {
+    "name": "Navarre",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2047_1481.png",
+    "hours": "5:00am-1:00am"
+  },
+  {
+    "name": "PF Changs",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2014_1448.png",
+    "hours": "10:00am-11:00pm"
+  },
+  {
+    "name": "Panda Express",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1680_1116.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Panda Express",
+    "location": "After TSA @Terminal 8",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1916_1352.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Panda Express",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1993_1427.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Peets Coffee",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1914_1350.png",
+    "hours": "4:30am-10:30pm"
+  },
+  {
+    "name": "Pick Up Stix",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1828_1264.png",
+    "hours": "9:00am-10:00pm"
+  },
+  {
+    "name": "Pizza Please",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2054_1488.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Playa Cafe",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1994_1428.png",
+    "hours": "4:00am-1:00am"
+  },
+  {
+    "name": "Point the Way Cafe",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1887_1323.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Pret A Manger",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1966_1400.png",
+    "hours": "12:00am-12:00am"
+  },
+  {
+    "name": "Randys Donuts and Hilltop Coffee + Kitchen",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2030_1464.png",
+    "hours": "5:00am-8:00pm"
+  },
+  {
+    "name": "Reilly s Irish Pub",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1909_1345.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Rock & Brews Concert Bar and Grill",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1855_1291.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "Rolling Stone Bar & Grill",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1773_1209.png",
+    "hours": "5:00am-12:00am"
+  },
+  {
+    "name": "SLAPFISH Modern Seafood Shack",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1830_1266.png",
+    "hours": "5:30am-12:00am"
+  },
+  {
+    "name": "Sammy's Woodfired Pizza",
+    "location": "After TSA @Terminal 4",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1631_1067.png",
+    "hours": "6:00am-12:00am"
+  },
+  {
+    "name": "Santa Monica Brew Works",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1999_1433.png",
+    "hours": "9:00am-11:30pm"
+  },
+  {
+    "name": "Santouka Ramen",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2011_1445.png",
+    "hours": "7:00am-11:00pm"
+  },
+  {
+    "name": "SeaLegs Wine Bar",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1829_1265.png",
+    "hours": "6:00am-11:30pm"
+  },
+  {
+    "name": "Starbucks",
+    "location": "After TSA @Terminal 4",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2078_1512.png",
+    "hours": "4:00am-12:30am"
+  },
+  {
+    "name": "Starbucks",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1733_1169.png",
+    "hours": "4:00am-12:30am"
+  },
+  {
+    "name": "Starbucks",
+    "location": "After TSA @Terminal 3",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_2070_1504.png",
+    "hours": "4:00am-12:30am"
+  },
+  {
+    "name": "Starbucks",
+    "location": "After TSA @Terminal 2",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1803_1239.png",
+    "hours": "4:00am-12:30am"
+  },
+  {
+    "name": "Starbucks (Arrivals)",
+    "location": "Before TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1892_1328.png",
+    "hours": "5:00am-10:00pm"
+  },
+  {
+    "name": "Starbucks Evenings",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1686_1122.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Starbucks Evenings",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1831_1267.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Stella Bar",
+    "location": "After TSA @Terminal 8",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1638_1074.png",
+    "hours": "6:30am-11:00pm"
+  },
+  {
+    "name": "The Coffee Bean & Tea Leaf",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1758_1194.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "The Coffee Bean & Tea Leaf",
+    "location": "After TSA @Terminal 8",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1637_1073.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "The Coffee Bean & Tea Leaf",
+    "location": "Before TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1797_1233.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "The Coffee Bean and Tea Leaf",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1906_1342.png",
+    "hours": "3:30am-11:00pm"
+  },
+  {
+    "name": "The Counter Custom Built Burgers",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1755_1191.png",
+    "hours": "4:00am-12:00am"
+  },
+  {
+    "name": "The Habit Burger Grill",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1839_1275.png",
+    "hours": "4:30am-11:00pm"
+  },
+  {
+    "name": "The Kitchen by Wolfgang Puck",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1878_1314.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "The Wine Bar by Wolfgang Puck",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1879_1315.png",
+    "hours": "6:00am-11:00pm"
+  },
+  {
+    "name": "Umami Burger",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1683_1119.png",
+    "hours": "8:00am-12:00am"
+  },
+  {
+    "name": "Urth Caffe & Bar",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1948_1384.png",
+    "hours": "3:30am-11:00pm"
+  },
+  {
+    "name": "Vanilla Bake Shop",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1723_1159.png",
+    "hours": "5:00am-11:00pm"
+  },
+  {
+    "name": "Vino Volo",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1685_1121.png",
+    "hours": "11:00am-11:00pm"
+  },
+  {
+    "name": "WPizza by Wolfgang Puck",
+    "location": "Before TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1873_1309.png",
+    "hours": "8:00am-8:00pm"
+  },
+  {
+    "name": "Wahoos Fish Taco",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1840_1276.png",
+    "hours": "6:00am-10:00pm"
+  },
+  {
+    "name": "Wetzels / Quench",
+    "location": "After TSA @Terminal 1",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1995_1429.png",
+    "hours": "4:00am-11:00pm"
+  },
+  {
+    "name": "Wolfgang Puck Express",
+    "location": "After TSA @Terminal 7",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1799_1235.png",
+    "hours": "5:00am-11:00pm"
+  },
+  {
+    "name": "Wpizza by Wolfgang Puck",
+    "location": "After TSA @Terminal 6",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1880_1316.png",
+    "hours": "5:00am-11:00pm"
+  },
+  {
+    "name": "ink.sack",
+    "location": "After TSA @Terminal B",
+    "logo_url": "https://media.flylax.com/concessions/imageLogo_1684_1120.png",
+    "hours": "6:00am-11:00pm"
+  }
+]
