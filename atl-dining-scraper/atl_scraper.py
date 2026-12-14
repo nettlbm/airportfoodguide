@@ -174,8 +174,8 @@ def main():
 
     pd.DataFrame(dine_like).to_csv(OUT_CSV, index=False, encoding="utf-8")
 
-    print(f"✅ Wrote: {OUT_JSON}")
-    print(f"✅ Wrote: {OUT_CSV}")
+    print(f"Wrote: {OUT_JSON}")
+    print(f"Wrote: {OUT_CSV}")
 
 
 if __name__ == "__main__":

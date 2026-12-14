@@ -15,7 +15,7 @@ Hosting: Cloudflare Pages (Direct Upload — see Deployment below).
 ```
 /
 ├── index.html                          # Homepage — airport grid, hero section
-├── atlanta-airport-restaurants.html    # ATL — LIVE, 161 restaurants, full data
+├── atlanta-airport-restaurants.html    # ATL — LIVE, 160 locations / 110 restaurants
 ├── dallas-airport-restaurants.html     # DFW — coming soon, SEO placeholder
 ├── about.html                          # About Us page
 ├── shop.html                           # Shop — coming soon
@@ -139,14 +139,22 @@ b64 = 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 ## ATL Airport — Current Data Summary
 
-- **161 restaurants**, 112 unique names
+- **160 locations, 110 unique restaurants** (refreshed 2026-12-14 from the Wayfinder feed)
 - **8 concourses:** Atrium, T, A, B, C, D, E, F
-  - Atrium: 11 unique | T: 15 | A: 23 | B: 15 | C: 20 | D: 13 | E: 8 | F: 7
+  - Unique per concourse: Atrium 10 | T 17 | A 25 | B 25 | C 25 | D 20 | E 18 | F 9
 - "International" is NOT used as a concourse — those restaurants use `"F"` instead
 - Restaurants are sorted **alphabetically by name** within the RESTAURANTS array
+- Optional `hours` field: display text used instead of `open`–`close` when hours vary by day
+  or are unknown ("Hours not listed"); `renderCard()` shows `r.hours || open – close`
 
-**Notable local ATL spots:** One Flew South (D), Paschal's (C), Chicken + Beer (C),
-Atlanta Stillhouse (B), Sweet Auburn Market (F), Terrapin Taphouse (D)
+**Refreshing ATL:** `python atl-dining-scraper/atl_scraper.py` then
+`python atl-dining-scraper/build_atl_page.py`. The build script keeps hand-written cuisine/desc/features
+for known restaurants, adds new ones (see `OVERRIDES` in the script) with logos, drops closed ones,
+and recomputes counts. It prints what changed — then review prose that names specific restaurants
+(SEO intro, "Local Atlanta Restaurants", FAQ JSON-LD, concourse descriptions) by hand.
+
+**Notable local ATL spots:** One Flew South (E), Paschal's (B), Chicken + Beer (D),
+Atlanta Stillhouse (T), Old Fourth Distillery (D, E), Terrapin Taphouse (D)
 
 ---
 
