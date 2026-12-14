@@ -148,6 +148,24 @@ def update_sitemap():
     write("sitemap.xml", s)
 
 
+COVERAGE = """<div id="coverage">
+        <h2 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:12px;">Airports We Cover</h2>
+        <p>Airport Food Guide covers {n} of the busiest airports in the US, with {total:,} restaurant locations listed by terminal and concourse: {links}. Each guide is built from the airport&rsquo;s own published dining information and refreshed regularly. We&rsquo;re adding more airports, with the goal of being the most complete and up-to-date airport dining resource in the country.</p>
+      </div>"""
+
+
+def update_about(counts):
+    """The About page's coverage paragraph lists every live guide (generated so it never goes stale)."""
+    live = [a for a in AIRPORTS if a["live"]]
+    links = [f'<a href="{a["page"]}" style="color:var(--accent)">{a["city"]} ({a["code"]})</a>' for a in live]
+    links = ", ".join(links[:-1]) + ", and " + links[-1]
+    block = COVERAGE.format(n=len(live), total=sum(c[0] for c in counts.values()), links=links)
+    s = read("about.html")
+    s = re.sub(r"<div(?: id=\"coverage\")?>\s*<h2[^>]*>(?:What’s Coming|Airports We Cover)</h2>.*?</div>",
+               lambda m: block, s, count=1, flags=re.S)
+    return s
+
+
 NOT_FOUND = """<main>
   <div style="max-width:720px;margin:48px auto;padding:0 24px;font-size:16px;line-height:1.8;color:var(--text-soft);">
     <p>The page you were looking for doesn&rsquo;t exist or has moved. Pick an airport to see every restaurant by terminal,
@@ -203,8 +221,8 @@ def make_icons():
 def main():
     counts = {a["page"]: restaurant_rows(a["page"]) for a in AIRPORTS if a["live"] and os.path.exists(path(a["page"]))}
     fix_atlanta()
-    for name in ("about.html", "shop.html"):
-        write(name, finish(read(name)))
+    write("about.html", finish(update_about(counts)))
+    write("shop.html", finish(read("shop.html")))
     write_404()
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     make_icons()
